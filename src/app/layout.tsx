@@ -84,14 +84,21 @@ const jsonLd = {
   },
 };
 
+// Exécuté de façon bloquante avant le premier rendu : pose data-theme sur <html>
+// à partir de la préférence stockée par useTheme.ts (clé "theme"). Sans ça, la
+// page est peinte avec prefers-color-scheme jusqu'à l'hydratation, d'où un mix
+// clair/sombre quand le thème forcé diffère du thème système.
+const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/config.js" />
         <script defer src="https://umami.chauffagistes-btc.fr/script.js" data-website-id="30920b2f-458d-4e41-b89b-4a30e71d7e14"></script>

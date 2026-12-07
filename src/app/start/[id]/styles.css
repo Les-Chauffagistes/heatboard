@@ -1,4 +1,11 @@
-:root {
+/* Thème de la page /start.
+   - Les tokens sont scopés à .start-bg (et pas à :root) : Next.js garde ce CSS
+     chargé après une navigation client, il ne doit donc pas réécrire les
+     variables globales du dashboard.
+   - Même contrat que globals.css : le data-theme posé sur <html> par
+     useTheme.ts prime sur prefers-color-scheme. Le media query seul ne doit
+     JAMAIS s'appliquer quand l'utilisateur a forcé le thème clair. */
+.start-bg {
   --background: #ffffff;
   --foreground: #1b1813;
   --orange: #d37a0d;
@@ -9,34 +16,7 @@
   --card-outline-color: #bdbdc7;
   --input-background-color: #eeeef0;
   --input-border-color: #dddde3;
-  --desktop-navbar-background-color: var(--browser-orange);
-  --desktop-navbar-active-color: #ffffff;
-  --mobile-navbar-background-color: var(--browser-orange);
-  --mobile-navbar-active-color: #ffffff;
-  --tile-size: 160px;     /* taille de la tuile (ajuste densité) */
-  --opacity: 0.7;        /* opacité du logo */
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1c1c22;
-    --foreground: #ededed;
-    --gray: #1c1c22;
-    --secondary-white-text-color: #b0b0b0;
-    --card-background-color: #27272f;
-    --card-outline-color: #444452;
-    --input-background-color: #1b1b21;
-    --input-border-color: #24242c;
-    --desktop-navbar-background-color: #1c1c22;
-    --desktop-navbar-active-color: var(--orange);
-    --mobile-navbar-active-color: var(--orange);
-    --mobile-navbar-background-color: #1c1c22;
-  }
-
-}
-
-/* Fond */
-.start-bg {
   --start-bg: #f6efe6;
   --glow-a: rgba(211, 122, 13, 0.55);
   --glow-b: rgba(207, 90, 61, 0.45);
@@ -48,15 +28,41 @@
   display: flex;
   flex-direction: column;
   background: var(--start-bg);
+  color: var(--foreground);
 }
 
 @media (prefers-color-scheme: dark) {
-  .start-bg {
+  :root:not([data-theme="light"]) .start-bg {
+    --background: #1c1c22;
+    --foreground: #ededed;
+    --gray: #1c1c22;
+    --secondary-white-text-color: #b0b0b0;
+    --card-background-color: #27272f;
+    --card-outline-color: #444452;
+    --input-background-color: #1b1b21;
+    --input-border-color: #24242c;
+
     --start-bg: #1a1511;
     --glow-a: rgba(211, 122, 13, 0.5);
     --glow-b: rgba(207, 90, 61, 0.4);
     --grain-opacity: 0.18;
   }
+}
+
+:root[data-theme="dark"] .start-bg {
+  --background: #1c1c22;
+  --foreground: #ededed;
+  --gray: #1c1c22;
+  --secondary-white-text-color: #b0b0b0;
+  --card-background-color: #27272f;
+  --card-outline-color: #444452;
+  --input-background-color: #1b1b21;
+  --input-border-color: #24242c;
+
+  --start-bg: #1a1511;
+  --glow-a: rgba(211, 122, 13, 0.5);
+  --glow-b: rgba(207, 90, 61, 0.4);
+  --grain-opacity: 0.18;
 }
 
 .start-bg-layers {
@@ -74,7 +80,7 @@
   width: 100%;
 }
 
-.glow {
+.start-bg .glow {
   position: absolute;
   bottom: -25%;
   width: 80%;
@@ -82,32 +88,32 @@
   transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1);
 }
 
-.glow>div {
+.start-bg .glow>div {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  animation: glowFloat 22s ease-in-out infinite;
+  animation: startGlowFloat 22s ease-in-out infinite;
 }
 
-.glow-a {
+.start-bg .glow-a {
   left: -15%;
 }
 
-.glow-a>div {
+.start-bg .glow-a>div {
   background: radial-gradient(closest-side, var(--glow-a), transparent);
 }
 
-.glow-b {
+.start-bg .glow-b {
   right: -20%;
 }
 
-.glow-b>div {
+.start-bg .glow-b>div {
   background: radial-gradient(closest-side, var(--glow-b), transparent);
   animation-duration: 28s;
   animation-direction: reverse;
 }
 
-@keyframes glowFloat {
+@keyframes startGlowFloat {
 
   0%,
   100% {
@@ -119,39 +125,39 @@
   }
 }
 
-.flash-layer {
+.start-bg .flash-layer {
   position: absolute;
   inset: 0;
   opacity: 0;
   background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255, 170, 60, 0.9), transparent 70%);
 }
 
-.flashing .flash-layer {
-  animation: heatFlash 900ms ease-out;
+.start-bg.flashing .flash-layer {
+  animation: startHeatFlash 900ms ease-out;
 }
 
-@keyframes heatFlash {
+@keyframes startHeatFlash {
   0% { opacity: 0; }
   25% { opacity: 0.8; }
   100% { opacity: 0; }
 }
 
-.embers {
+.start-bg .embers {
   position: absolute;
   inset: 0;
 }
 
-.ember {
+.start-bg .ember {
   position: absolute;
   bottom: -10px;
   border-radius: 50%;
   background: rgb(255, 190, 80);
   box-shadow: 0 0 8px 2px rgba(255, 150, 40, 0.8);
   opacity: 0;
-  animation: emberRise ease-out both;
+  animation: startEmberRise ease-out both;
 }
 
-@keyframes emberRise {
+@keyframes startEmberRise {
   0% {
     opacity: 0;
     transform: translate(0, 0) scale(1);
@@ -167,7 +173,7 @@
   }
 }
 
-.grain {
+.start-bg .grain {
   position: absolute;
   inset: 0;
   opacity: var(--grain-opacity);
@@ -177,25 +183,25 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .flashing .flash-layer {
+  .start-bg.flashing .flash-layer {
     animation: none;
   }
 
-  .embers {
+  .start-bg .embers {
     display: none;
   }
 
   /* Pas de déplacement : seul un fondu d'opacité marque la progression. */
-  .glow {
+  .start-bg .glow {
     transition: opacity 600ms ease;
   }
 
-  .glow>div {
+  .start-bg .glow>div {
     animation: none;
   }
 }
 
-#start-title {
+.start-bg #start-title {
   margin: 1.5rem 1rem 1rem;
   text-align: center;
   font-weight: 900;
@@ -203,7 +209,7 @@
 }
 
 /* Progression */
-.stepper {
+.start-bg .stepper {
   display: flex;
   justify-content: center;
   gap: 8px;
@@ -212,14 +218,14 @@
   padding: 0 16px;
 }
 
-.stepper-item {
+.start-bg .stepper-item {
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--secondary-white-text-color);
 }
 
-.stepper-item:not(:last-child)::after {
+.start-bg .stepper-item:not(:last-child)::after {
   content: "";
   width: 32px;
   height: 2px;
@@ -227,11 +233,11 @@
   background: var(--card-outline-color);
 }
 
-.stepper-item.done:not(:last-child)::after {
+.start-bg .stepper-item.done:not(:last-child)::after {
   background: var(--orange);
 }
 
-.stepper-dot {
+.start-bg .stepper-dot {
   display: grid;
   place-items: center;
   width: 28px;
@@ -242,27 +248,27 @@
   font-weight: 700;
 }
 
-.stepper-item.current {
+.start-bg .stepper-item.current {
   color: var(--foreground);
   font-weight: 700;
 }
 
-.stepper-item.current .stepper-dot,
-.stepper-item.done .stepper-dot {
+.start-bg .stepper-item.current .stepper-dot,
+.start-bg .stepper-item.done .stepper-dot {
   background: var(--orange);
   border-color: var(--orange);
   color: var(--background);
 }
 
 /* Carte */
-#card-container {
+.start-bg #card-container {
   width: 100%;
   display: flex;
   justify-content: center;
   padding: 0 16px 32px;
 }
 
-.card {
+.start-bg .card {
   position: relative;
   width: 100%;
   max-width: 640px;
@@ -270,10 +276,10 @@
   padding: 28px;
   background: var(--card-background-color);
   border: 1px solid var(--card-outline-color);
-  animation: cardEnter 300ms cubic-bezier(.2, .7, .2, 1) both;
+  animation: startCardEnter 300ms cubic-bezier(.2, .7, .2, 1) both;
 }
 
-@keyframes cardEnter {
+@keyframes startCardEnter {
   from {
     opacity: 0;
     transform: translateY(16px);
@@ -288,59 +294,59 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card {
-    animation: cardFade 200ms ease both;
+  .start-bg .card {
+    animation: startCardFade 200ms ease both;
   }
 
-  .pulse {
+  .start-bg .pulse {
     animation: none;
   }
 }
 
-@keyframes cardFade {
+@keyframes startCardFade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-.card a {
+.start-bg .card a {
   color: var(--orange);
 }
 
-.card-header {
+.start-bg .card-header {
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-bottom: 16px;
 }
 
-.card-kicker {
+.start-bg .card-kicker {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--secondary-white-text-color);
 }
 
-.card-kicker.success {
+.start-bg .card-kicker.success {
   color: var(--orange);
   font-weight: 700;
 }
 
-.card-name {
+.start-bg .card-name {
   font-size: 1.6rem;
   font-weight: 800;
 }
 
-.step-form {
+.start-bg .step-form {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.step-form button.primary {
+.start-bg .step-form button.primary {
   align-self: flex-start;
 }
 
-.step-actions {
+.start-bg .step-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -348,135 +354,123 @@
   gap: 10px;
 }
 
-button:disabled {
+.start-bg button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
 /* Champs */
-.field {
+.start-bg .field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.field label,
-.copy-label {
+.start-bg .field label,
+.start-bg .copy-label {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--secondary-white-text-color);
 }
 
-.card input {
+.start-bg .card input {
   width: 100%;
   font-size: 1rem;
 }
 
-.field-msg {
+.start-bg .field-msg {
   display: block;
   min-height: 1.4em;
   font-size: 0.9rem;
 }
 
-.field-msg.ok {
+.start-bg .field-msg.ok {
   color: green;
 }
 
-.field-msg.error {
+.start-bg .field-msg.error {
   color: var(--error-color, #d33);
 }
 
 /* Aide repliée */
-.help summary {
+.start-bg .help summary {
   cursor: pointer;
   width: fit-content;
   font-size: 0.9rem;
   color: var(--orange);
 }
 
-.help-body {
+.start-bg .help-body {
   margin-top: 8px;
   font-size: 0.9rem;
   color: var(--secondary-white-text-color);
 }
 
 /* Valeurs à copier */
-.copy-field {
+.start-bg .copy-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
 /* Attente du mineur */
-.waiting {
+.start-bg .waiting {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: 6px;
 }
 
-.pulse {
+.start-bg .pulse {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--orange);
-  animation: pulse 1.4s ease-in-out infinite;
+  animation: startPulse 1.4s ease-in-out infinite;
 }
 
-@keyframes pulse {
+@keyframes startPulse {
   0%, 100% { opacity: 0.3; transform: scale(0.8); }
   50% { opacity: 1; transform: scale(1.1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse {
+  .start-bg .pulse {
     animation: none;
   }
 }
 
 @media (max-width: 800px) {
-  #start-title {
+  .start-bg #start-title {
     font-size: 1.8rem;
   }
 
-  .card {
+  .start-bg .card {
     padding: 20px;
     border-radius: 22px;
   }
 
-  .card-name {
+  .start-bg .card-name {
     font-size: 1.3rem;
   }
 
-  .stepper-label {
+  .start-bg .stepper-label {
     display: none;
   }
 
-  .stepper-item.current .stepper-label {
+  .start-bg .stepper-item.current .stepper-label {
     display: inline;
   }
 
-  .stepper-item:not(:last-child)::after {
+  .start-bg .stepper-item:not(:last-child)::after {
     width: 20px;
   }
 }
 
-input[type=text] {
+.start-bg input[type=text] {
   border: 1px solid var(--input-border-color);
   background-color: var(--input-background-color);
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
   font-weight: 600;
-}
-
-
-.btc-bg {
-  min-height:100vh;
-  background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cg%20opacity%3D%270.08%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2736%27%20stroke%3D%27white%27%20stroke-width%3D%276%27%20fill%3D%27none%27%2F%3E%3Ctext%20x%3D%2750%27%20y%3D%2762%27%20font-size%3D%2752%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2C%20Helvetica%2C%20sans-serif%27%20fill%3D%27white%27%3E%E2%82%BF%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  background-repeat: repeat;
-  background-position: 0 0;
-  background-size: var(--tile-size) var(--tile-size);
-  /* optionnel : rendre le motif moins net mais plus discret */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }

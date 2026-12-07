@@ -1,6 +1,3 @@
-'use client';
-
-import { useTheme } from '@/app/hooks/useTheme';
 import MockingProvider from '@/app/MockingProvider';
 
 interface ThemeBodyProps {
@@ -9,15 +6,8 @@ interface ThemeBodyProps {
 }
 
 export default function ThemeBody({ children, className }: Readonly<ThemeBodyProps>) {
-  const { isDark } = useTheme();
-
   return (
-    <body 
-      className={className} 
-      style={{
-        backgroundColor: isDark ? "#1c1c22" : "#ce8415ff"
-      }}
-    >
+    <body className={className} style={{ backgroundColor: "var(--theme-body-bg)" }}>
       <MockingProvider>{children}</MockingProvider>
     </body>
   );

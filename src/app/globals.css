@@ -18,6 +18,7 @@
   --desktop-navbar-active-text-color: white;
   --mobile-navbar-background-color: var(--browser-orange);
   --mobile-navbar-active-color: #ffffff;
+  --theme-body-bg: var(--browser-orange);
 
   /* Alias du contrat de theming des composants partagés @chauffagistes/cmn/ui
      (Navbar/Footer), même noms que pool-site/auth-service-front globals.css. */
@@ -32,7 +33,10 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  /* :not([data-theme="light"]) : sinon les variables absentes du bloc light
+     (ex. --footer-background-color) restent sombres quand le clair est forcé. */
+  :root:not([data-theme="light"]) {
+    --theme-body-bg: #1c1c22;
     --accent: #3692a4;
     --background: #09090b;
     --background-alt: #16161a;
@@ -59,6 +63,7 @@
 /* Explicit theme preference (set on <html> by useTheme.ts) takes precedence over
    the system prefers-color-scheme media query above. Values mirror the dark block. */
 html[data-theme="dark"] {
+  --theme-body-bg: #1c1c22;
   --accent: #3692a4;
   --background: #09090b;
   --background-alt: #16161a;
@@ -102,6 +107,7 @@ html[data-theme="light"] {
   --desktop-navbar-active-text-color: white;
   --mobile-navbar-background-color: var(--browser-orange);
   --mobile-navbar-active-color: #ffffff;
+  --theme-body-bg: var(--browser-orange);
   --text-main: var(--foreground);
   --text-muted: #5c5c66;
   --bg-alt: var(--background-alt);
@@ -136,7 +142,7 @@ a {
 }
 
 @media (prefers-color-scheme: dark) {
-  html {
+  html:not([data-theme="light"]) {
     color-scheme: dark;
   }
 }
