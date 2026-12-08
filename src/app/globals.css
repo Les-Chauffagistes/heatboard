@@ -1,8 +1,9 @@
 :root {
   /* ===== Couleur de marque Heatboard : la SEULE valeur à modifier =====
      Toutes les teintes ci-dessous en sont calculées (syntaxe de couleur relative
-     oklch), pour le thème clair comme pour le sombre. */
-  --brand: #3b9eff;
+     oklch), pour le thème clair comme pour le sombre.
+     Valeur : le violet du milieu de l'icône Heatboard (dégradé #a46eff -> #9767ec). */
+  --brand: #9c68f3;
 
   /* Déclinaisons calculées : ne pas les modifier à la main.
      Clair : luminosité plafonnée pour rester lisible sur fond blanc (contraste >= 4,5:1).
