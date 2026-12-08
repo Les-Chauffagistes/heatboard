@@ -30,7 +30,7 @@
     transform: translateX(-50%);
     width: 60px;
     height: 3px;
-    background: var(--orange);
+    background: var(--primary);
     border-radius: 2px;
 }
 
@@ -41,7 +41,7 @@
 }
 
 .profile-header h1 span {
-    color: var(--orange);
+    color: var(--primary);
 }
 
 .profile-header p {
@@ -88,8 +88,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: color-mix(in srgb, var(--orange) 12%, transparent);
-    color: var(--orange);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
     flex-shrink: 0;
 }
 
@@ -170,7 +170,7 @@
     inset: 0;
     background: radial-gradient(
         ellipse 500px 350px at 50% 45%,
-        color-mix(in srgb, var(--orange) 6%, transparent),
+        color-mix(in srgb, var(--primary) 6%, transparent),
         transparent
     );
     pointer-events: none;
@@ -191,7 +191,7 @@
 }
 
 .create-account-inner h2 span {
-    color: var(--orange);
+    color: var(--primary);
 }
 
 .create-account-inner > p {
@@ -233,7 +233,7 @@
 }
 
 .create-account-field input:focus {
-    border-color: var(--orange);
+    border-color: var(--primary);
 }
 
 .create-account-field input::placeholder {
