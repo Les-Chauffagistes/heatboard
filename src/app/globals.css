@@ -8,13 +8,13 @@
   /* Déclinaisons calculées : ne pas les modifier à la main.
      Clair : luminosité plafonnée pour rester lisible sur fond blanc (contraste >= 4,5:1).
      Sombre : luminosité relevée pour rester lisible sur fond noir.
-     Complémentaire : teinte opposée sur le cercle chromatique (bleu -> orange),
+     Complémentaire : teinte décalée de 140° sur le cercle chromatique,
      réservée aux moments « chauds » et aux accents secondaires. */
   --brand-on-light: oklch(from var(--brand) min(l, 0.52) c h);
   --brand-on-dark: oklch(from var(--brand) max(l, 0.72) c h);
   --brand-bar: oklch(from var(--brand) min(l, 0.56) c h);
-  --brand-complement-on-light: oklch(from var(--brand-on-light) l c calc(h + 180));
-  --brand-complement-on-dark: oklch(from var(--brand-on-dark) l c calc(h + 180));
+  --brand-complement-on-light: oklch(from var(--brand-on-light) l c calc(h + 140));
+  --brand-complement-on-dark: oklch(from var(--brand-on-dark) l c calc(h + 140));
 
   /* Marque mère Les Chauffagistes : constante, volontairement pas dérivée de --brand.
      Pour les éléments qui renvoient vers la pool et la communauté. */
@@ -229,7 +229,7 @@ button.danger:hover {
 
 .super-card button.secondary {
     backdrop-filter: blur(3px);
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: oklch(from var(--background) l c h);
 }
 
 .super-card button.secondary:hover {
@@ -285,4 +285,11 @@ button.danger:hover {
   .payouts-overlay[data-state] {
     animation: none;
   }
+}
+
+/* Icône Heatboard claire ou sombre selon le thème. data-theme est posé sur <html>
+   avant le premier rendu (layout.tsx), donc la bonne icône s'affiche d'emblée. */
+html[data-theme="dark"] .theme-light-only,
+html:not([data-theme="dark"]) .theme-dark-only {
+  display: none;
 }

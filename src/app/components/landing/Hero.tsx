@@ -22,7 +22,8 @@ export default function Hero() {
                     textAlign: "center",
                     gap: 24,
                 }}>
-                    <Image src="/heatboard-icon.png" alt="Heatboard" width={96} height={96} priority />
+                    <Image className="theme-light-only" src="/heatboard-icon.png" alt="Heatboard" width={96} height={96} priority />
+                    <Image className="theme-dark-only" src="/heatboard-icon-dark.png" alt="Heatboard" width={96} height={96} priority />
 
                     <div className={styles.fadeUp}>
                         <h1 style={{ color: "#f5f5f5" }}>

@@ -66,7 +66,8 @@ export default function LoginPage() {
                 </Popup>
                 <div className="profile-page">
                     <div className="profile-header">
-                        <Image src="/heatboard-icon.png" alt="Heatboard" width={64} height={64} quality={100}/>
+                        <Image className="theme-light-only" src="/heatboard-icon.png" alt="Heatboard" width={64} height={64} quality={100}/>
+                        <Image className="theme-dark-only" src="/heatboard-icon-dark.png" alt="Heatboard" width={64} height={64} quality={100}/>
                         <h1>{greeting(user.pseudo)}</h1>
                         <p>Gérez votre compte et vos mineurs</p>
                     </div>

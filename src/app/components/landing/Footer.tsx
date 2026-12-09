@@ -8,7 +8,7 @@ const iconSize = 16;
 export default function Footer() {
     return (
         <CmnFooter
-            logoSrc="/heatboard-icon.png"
+            logoSrc="/heatboard-icon-round.png"
             logoAlt="Heatboard"
             brandName="Heatboard"
             brandHref="/"
