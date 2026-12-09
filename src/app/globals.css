@@ -1,11 +1,35 @@
 :root {
+  /* ===== Couleur de marque Heatboard : la SEULE valeur à modifier =====
+     Toutes les teintes ci-dessous en sont calculées (syntaxe de couleur relative
+     oklch), pour le thème clair comme pour le sombre.
+     Valeur : le violet du milieu de l'icône Heatboard (dégradé #a46eff -> #9767ec). */
+  --brand: #9c68f3;
+
+  /* Déclinaisons calculées : ne pas les modifier à la main.
+     Clair : luminosité plafonnée pour rester lisible sur fond blanc (contraste >= 4,5:1).
+     Sombre : luminosité relevée pour rester lisible sur fond noir.
+     Complémentaire : teinte décalée de 140° sur le cercle chromatique,
+     réservée aux moments « chauds » et aux accents secondaires. */
+  --brand-on-light: oklch(from var(--brand) min(l, 0.52) c h);
+  --brand-on-dark: oklch(from var(--brand) max(l, 0.72) c h);
+  --brand-bar: oklch(from var(--brand) min(l, 0.56) c h);
+  --brand-complement-on-light: oklch(from var(--brand-on-light) l c calc(h + 140));
+  --brand-complement-on-dark: oklch(from var(--brand-on-dark) l c calc(h + 140));
+
+  /* Marque mère Les Chauffagistes : constante, volontairement pas dérivée de --brand.
+     Pour les éléments qui renvoient vers la pool et la communauté. */
+  --chauffagistes-orange: #d37a0d;
+
+  /* Rôles utilisés par les composants. Les blocs de thème ne changent que
+     --primary et --accent ; --primary-hover suit automatiquement. */
+  --primary: var(--brand-on-light);
+  --primary-hover: oklch(from var(--primary) calc(l - 0.08) c h);
+  --primary-bar: var(--brand-bar);
+  --accent: var(--brand-complement-on-light);
+
   --background: #ffffff;
   --background-alt: #f4f4f6;
   --foreground: #1b1813;
-  --orange: #d37a0d;
-  --browser-orange: #ce8415ff;
-  --darker-orange: #9c5c0d;
-  --accent: #227889;
   --gray: #f1f1f3;
   --danger-color: #e04040;
   --secondary-white-text-color: #202020;
@@ -14,11 +38,11 @@
   --input-background-color: #eeeef0;
   --input-border-color: #dddde3;
   --desktop-navbar-background-color: var(--gray);
-  --desktop-navbar-active-color: var(--orange);
+  --desktop-navbar-active-color: var(--primary);
   --desktop-navbar-active-text-color: white;
-  --mobile-navbar-background-color: var(--browser-orange);
+  --mobile-navbar-background-color: var(--primary-bar);
   --mobile-navbar-active-color: #ffffff;
-  --theme-body-bg: var(--browser-orange);
+  --theme-body-bg: var(--primary-bar);
 
   /* Alias du contrat de theming des composants partagés @chauffagistes/cmn/ui
      (Navbar/Footer), même noms que pool-site/auth-service-front globals.css. */
@@ -37,7 +61,8 @@
      (ex. --footer-background-color) restent sombres quand le clair est forcé. */
   :root:not([data-theme="light"]) {
     --theme-body-bg: #1c1c22;
-    --accent: #3692a4;
+    --primary: var(--brand-on-dark);
+    --accent: var(--brand-complement-on-dark);
     --background: #09090b;
     --background-alt: #16161a;
     --foreground: #ededed;
@@ -49,8 +74,8 @@
     --input-background-color: #373742;
     --input-border-color: #444452;
     --desktop-navbar-background-color: #1c1c22;
-    --desktop-navbar-active-color: var(--orange);
-    --mobile-navbar-active-color: var(--orange);
+    --desktop-navbar-active-color: var(--primary);
+    --mobile-navbar-active-color: var(--primary);
     --mobile-navbar-background-color: #1c1c22;
     --footer-background-color: #16161a;
     --text-main: var(--foreground);
@@ -64,7 +89,8 @@
    the system prefers-color-scheme media query above. Values mirror the dark block. */
 html[data-theme="dark"] {
   --theme-body-bg: #1c1c22;
-  --accent: #3692a4;
+  --primary: var(--brand-on-dark);
+  --accent: var(--brand-complement-on-dark);
   --background: #09090b;
   --background-alt: #16161a;
   --foreground: #ededed;
@@ -76,8 +102,8 @@ html[data-theme="dark"] {
   --input-background-color: #373742;
   --input-border-color: #444452;
   --desktop-navbar-background-color: #1c1c22;
-  --desktop-navbar-active-color: var(--orange);
-  --mobile-navbar-active-color: var(--orange);
+  --desktop-navbar-active-color: var(--primary);
+  --mobile-navbar-active-color: var(--primary);
   --mobile-navbar-background-color: #1c1c22;
   --footer-background-color: #16161a;
   --text-main: var(--foreground);
@@ -91,10 +117,8 @@ html[data-theme="light"] {
   --background: #ffffff;
   --background-alt: #f4f4f6;
   --foreground: #1b1813;
-  --orange: #d37a0d;
-  --browser-orange: #ce8415ff;
-  --darker-orange: #9c5c0d;
-  --accent: #227889;
+  --primary: var(--brand-on-light);
+  --accent: var(--brand-complement-on-light);
   --gray: #f1f1f3;
   --danger-color: #e04040;
   --secondary-white-text-color: #202020;
@@ -103,11 +127,11 @@ html[data-theme="light"] {
   --input-background-color: #eeeef0;
   --input-border-color: #dddde3;
   --desktop-navbar-background-color: var(--gray);
-  --desktop-navbar-active-color: var(--orange);
+  --desktop-navbar-active-color: var(--primary);
   --desktop-navbar-active-text-color: white;
-  --mobile-navbar-background-color: var(--browser-orange);
+  --mobile-navbar-background-color: var(--primary-bar);
   --mobile-navbar-active-color: #ffffff;
-  --theme-body-bg: var(--browser-orange);
+  --theme-body-bg: var(--primary-bar);
   --text-main: var(--foreground);
   --text-muted: #5c5c66;
   --bg-alt: var(--background-alt);
@@ -149,11 +173,11 @@ a {
 
 button {
   cursor: pointer;
-  color: var(--orange);
+  color: var(--primary);
 }
 
 button.primary {
-  background-color: var(--orange);
+  background-color: var(--primary);
   color: var(--background);
   border: unset;
   padding: 0.5rem 1rem;
@@ -163,11 +187,11 @@ button.primary {
 }
 
 button.primary:hover {
-  background-color: var(--darker-orange);
+  background-color: var(--primary-hover);
 }
 
 button.secondary {
-  border: 1px solid var(--orange);
+  border: 1px solid var(--primary);
   border-radius: 0.5rem;
   background-color: unset;
   padding: 0.5rem 1rem;
@@ -176,7 +200,7 @@ button.secondary {
 }
 
 button.secondary:hover {
-  background-color: var(--orange);
+  background-color: var(--primary);
   color: var(--background);
 }
 
@@ -184,7 +208,7 @@ button.tertiary {
   border: unset;
   background-color: unset;
   padding: 0;
-  color: var(--orange);
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -205,11 +229,11 @@ button.danger:hover {
 
 .super-card button.secondary {
     backdrop-filter: blur(3px);
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: oklch(from var(--background) l c h);
 }
 
 .super-card button.secondary:hover {
-    background-color: var(--orange);
+    background-color: var(--primary);
 }
 
 .ag-header-cell-label {
@@ -261,4 +285,11 @@ button.danger:hover {
   .payouts-overlay[data-state] {
     animation: none;
   }
+}
+
+/* Icône Heatboard claire ou sombre selon le thème. data-theme est posé sur <html>
+   avant le premier rendu (layout.tsx), donc la bonne icône s'affiche d'emblée. */
+html[data-theme="dark"] .theme-light-only,
+html:not([data-theme="dark"]) .theme-dark-only {
+  display: none;
 }

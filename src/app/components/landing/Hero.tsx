@@ -9,7 +9,7 @@ export default function Hero() {
     return (
         <NoisyBackground
             backgroundColor="#141414"
-            blob1Color="var(--orange)"
+            blob1Color="var(--primary)"
             blob2Color="var(--accent)"
             blob3Color="var(--accent)"
             noiseOpacity={35}
@@ -22,13 +22,14 @@ export default function Hero() {
                     textAlign: "center",
                     gap: 24,
                 }}>
-                    <Image src="/brand-icon.png" alt="Heatboard" width={96} height={96} priority />
+                    <Image className="theme-light-only" src="/heatboard-icon.png" alt="Heatboard" width={96} height={96} priority />
+                    <Image className="theme-dark-only" src="/heatboard-icon-dark.png" alt="Heatboard" width={96} height={96} priority />
 
                     <div className={styles.fadeUp}>
                         <h1 style={{ color: "#f5f5f5" }}>
                             Votre minage Bitcoin,
                             <br />
-                            <span style={{ color: "var(--orange)" }}>suivi en temps réel.</span>
+                            <span style={{ color: "var(--primary)" }}>suivi en temps réel.</span>
                         </h1>
 
                         <p style={{ marginTop: 16, maxWidth: 560, color: "#c9c9c9" }}>

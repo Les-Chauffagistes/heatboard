@@ -8,8 +8,6 @@
 .start-bg {
   --background: #ffffff;
   --foreground: #1b1813;
-  --orange: #d37a0d;
-  --browser-orange: #ce8415ff;
   --gray: #f1f1f3;
   --secondary-white-text-color: #202020;
   --card-background-color: #e7e7eb;
@@ -17,9 +15,12 @@
   --input-background-color: #eeeef0;
   --input-border-color: #dddde3;
 
-  --start-bg: #f6efe6;
-  --glow-a: rgba(211, 122, 13, 0.55);
-  --glow-b: rgba(207, 90, 61, 0.45);
+  /* Teintes calculées depuis --brand (globals.css) : fond légèrement teinté,
+     halos de la marque, et chaleur (braises, flash) dans sa complémentaire. */
+  --start-bg: oklch(from var(--brand) 0.965 0.015 h);
+  --glow-a: oklch(from var(--brand) 0.68 c h / 0.55);
+  --glow-b: oklch(from var(--brand) 0.62 c calc(h - 40) / 0.45);
+  --heat: oklch(from var(--brand) 0.82 0.16 calc(h + 180));
   --grain-opacity: 0.12;
   position: relative;
   width: 100%;
@@ -42,9 +43,9 @@
     --input-background-color: #1b1b21;
     --input-border-color: #24242c;
 
-    --start-bg: #1a1511;
-    --glow-a: rgba(211, 122, 13, 0.5);
-    --glow-b: rgba(207, 90, 61, 0.4);
+    --start-bg: oklch(from var(--brand) 0.17 0.02 h);
+    --glow-a: oklch(from var(--brand) 0.62 c h / 0.5);
+    --glow-b: oklch(from var(--brand) 0.58 c calc(h - 40) / 0.4);
     --grain-opacity: 0.18;
   }
 }
@@ -59,9 +60,9 @@
   --input-background-color: #1b1b21;
   --input-border-color: #24242c;
 
-  --start-bg: #1a1511;
-  --glow-a: rgba(211, 122, 13, 0.5);
-  --glow-b: rgba(207, 90, 61, 0.4);
+  --start-bg: oklch(from var(--brand) 0.17 0.02 h);
+  --glow-a: oklch(from var(--brand) 0.62 c h / 0.5);
+  --glow-b: oklch(from var(--brand) 0.58 c calc(h - 40) / 0.4);
   --grain-opacity: 0.18;
 }
 
@@ -129,7 +130,7 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255, 170, 60, 0.9), transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, oklch(from var(--heat) l c h / 0.9), transparent 70%);
 }
 
 .start-bg.flashing .flash-layer {
@@ -151,8 +152,8 @@
   position: absolute;
   bottom: -10px;
   border-radius: 50%;
-  background: rgb(255, 190, 80);
-  box-shadow: 0 0 8px 2px rgba(255, 150, 40, 0.8);
+  background: var(--heat);
+  box-shadow: 0 0 8px 2px oklch(from var(--heat) calc(l - 0.08) c h / 0.8);
   opacity: 0;
   animation: startEmberRise ease-out both;
 }
@@ -234,7 +235,7 @@
 }
 
 .start-bg .stepper-item.done:not(:last-child)::after {
-  background: var(--orange);
+  background: var(--primary);
 }
 
 .start-bg .stepper-dot {
@@ -255,8 +256,8 @@
 
 .start-bg .stepper-item.current .stepper-dot,
 .start-bg .stepper-item.done .stepper-dot {
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--primary);
+  border-color: var(--primary);
   color: var(--background);
 }
 
@@ -309,7 +310,7 @@
 }
 
 .start-bg .card a {
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .start-bg .card-header {
@@ -327,7 +328,7 @@
 }
 
 .start-bg .card-kicker.success {
-  color: var(--orange);
+  color: var(--primary);
   font-weight: 700;
 }
 
@@ -397,7 +398,7 @@
   cursor: pointer;
   width: fit-content;
   font-size: 0.9rem;
-  color: var(--orange);
+  color: var(--primary);
 }
 
 .start-bg .help-body {
@@ -425,7 +426,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--primary);
   animation: startPulse 1.4s ease-in-out infinite;
 }
 

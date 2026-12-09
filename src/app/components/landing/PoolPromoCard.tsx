@@ -19,7 +19,8 @@ export default function PoolPromoCard() {
                         margin: "20px auto 0",
                         display: "flex",
                         alignItems: "center",
-                        background: "linear-gradient(180deg, #eda042ff 0%, var(--orange) 100%)",
+                        // Renvoie vers la marque mère : garde l'orange Chauffagistes, pas la couleur Heatboard.
+                        background: "linear-gradient(180deg, oklch(from var(--chauffagistes-orange) calc(l + 0.1) c h) 0%, var(--chauffagistes-orange) 100%)",
                         gap: 10,
                         paddingRight: 20,
                         textAlign: "left",
