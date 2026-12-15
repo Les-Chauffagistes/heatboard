@@ -8,7 +8,7 @@
     "build": "next build --turbopack ",
     "start": "next start",
     "lint": "eslint",
-    "prepare": "next-ws patch",
+    "prepare": "next-ws patch --yes",
     "db:generate": "prisma generate",
     "test": "vitest run",
     "test:integration": "vitest run -c vitest.integration.config.mts",
