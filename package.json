@@ -38,7 +38,7 @@
     "iron-session": "^8.0.4",
     "lucide-react": "^0.544.0",
     "next": "^16.4.5",
-    "next-ws": "^2.1.7",
+    "next-ws": "^2.2.19",
     "pg": "^8.22.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",

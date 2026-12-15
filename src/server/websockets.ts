@@ -2,7 +2,16 @@ import * as crypto from "node:crypto";
 import { prisma } from './Prisma';
 
 
-export const websockets = new Map<string, import('ws').WebSocket>()
+type WS = import('ws').WebSocket
+
+// Singleton sur globalThis : la route UPGRADE (next-ws) et les route handlers HTTP (webhook)
+// peuvent être bundlés séparément et sinon chacun aurait sa propre Map.
+// Un Set par utilisateur : plusieurs onglets ne doivent pas s'éjecter mutuellement.
+const g = globalThis as typeof globalThis & { __heatboardWs?: Map<string, Set<WS>> }
+export const websockets: Map<string, Set<WS>> = (g.__heatboardWs ??= new Map())
+
+/** Code de fermeture applicatif : le client ne doit PAS tenter de se reconnecter. */
+export const WS_CLOSE_UNAUTHORIZED = 4001
 
 const KEY = crypto.createHash("sha256")
   .update(process.env.SESSION_PASSWORD!)

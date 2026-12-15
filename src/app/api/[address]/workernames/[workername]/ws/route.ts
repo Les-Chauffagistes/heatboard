@@ -1,5 +1,5 @@
 import { type NextRequest } from 'next/server'
-import { decrypt, websockets, resolveUser } from '@/server/websockets';
+import { decrypt, websockets, resolveUser, WS_CLOSE_UNAUTHORIZED } from '@/server/websockets';
 import { logger } from '@/lib/logger';
 
 // Les requêtes d'upgrade WebSocket sont interceptées en amont par next-ws et
@@ -38,13 +38,15 @@ export async function UPGRADE(
   client.on('close', () => {
     clearInterval(heartbeat);
     logger.info('A client disconnected');
-    // Ne retire que sa propre entrée : une reconnexion a pu la remplacer entre-temps.
-    if (userId && websockets.get(userId) === client) websockets.delete(userId);
+    if (!userId) return;
+    const set = websockets.get(userId);
+    set?.delete(client);
+    if (set?.size === 0) websockets.delete(userId);
   });
 
   if (!token) {
     logger.warn("no token");
-    client.close();
+    client.close(WS_CLOSE_UNAUTHORIZED, "no token");
     return;
   }
 
@@ -53,20 +55,20 @@ export async function UPGRADE(
     user = await resolveUser(decrypt(token));
   } catch {
     logger.warn("invalid token");
-    client.close();
+    client.close(WS_CLOSE_UNAUTHORIZED, "invalid token");
     return;
   }
   if (!user) {
     logger.warn("no user");
-    client.close();
+    client.close(WS_CLOSE_UNAUTHORIZED, "no user");
     return;
   }
   if (client.readyState !== client.OPEN) return;
 
   userId = user.id.toString();
-  const previous = websockets.get(userId);
-  websockets.set(userId, client);
-  if (previous && previous !== client) previous.close();
+  let set = websockets.get(userId);
+  if (!set) websockets.set(userId, (set = new Set()));
+  set.add(client);
 
   client.on("message", (msg) => {
     try {
