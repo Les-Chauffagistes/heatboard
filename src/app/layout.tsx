@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/brand-icon.png",
-    shortcut: "/brand-icon.png",
+    icon: "/heatboard-icon.png",
+    shortcut: "/heatboard-icon.png",
 
     apple: [
       { url: "/apple-touch-icon.png" },

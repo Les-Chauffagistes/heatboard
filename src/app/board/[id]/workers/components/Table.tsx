@@ -26,7 +26,7 @@ const gridThemeParams = {
     headerTextColor: "var(--foreground)",
     oddRowBackgroundColor: "var(--background-alt)",
     borderColor: "var(--card-outline-color)",
-    accentColor: "var(--orange)",
+    accentColor: "var(--primary)",
 };
 
 
