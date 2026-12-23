@@ -15,7 +15,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@chauffagistes/cmn": "^0.4.32",
+    "@chauffagistes/cmn": "^0.4.35",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/x-charts": "^8.14.1",
