@@ -9,6 +9,8 @@ ENV SESSION_PASSWORD="dummy"
 
 COPY package*.json ./
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci
+# `next-ws patch` (script prepare) peut échouer en silence : on casse le build s'il n'est pas appliqué.
+RUN grep -q 'attach-websocket-server' node_modules/next/dist/server/next-server.js
 COPY . .
 RUN npx prisma generate
 RUN npm run build

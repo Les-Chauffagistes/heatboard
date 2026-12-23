@@ -116,7 +116,7 @@ export const handlers = [
     }),
 
     // ===== API_URL =====
-    http.get("*/api/stats/:address", ({ params }) => {
+    http.get("*/v1/stats/:address", ({ params }) => {
         const address = String(params.address);
         const workers = fakeWorkers(address);
         const onlineWorkers = workers.filter((w) => w.hashrate1m !== "0");

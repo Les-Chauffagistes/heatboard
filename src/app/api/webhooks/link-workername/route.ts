@@ -24,27 +24,29 @@ async function parsePayload(req: Request): Promise<{ data: PayloadData } | { err
     }
 }
 
-/** Prévient le client WebSocket du membre que son mineur est connecté. */
+/** Prévient les clients WebSocket du membre (un par onglet) que son mineur est connecté. */
 function notifyUser(userId: string) {
-    try {
-        const userWs = websockets.get(userId)
-        if (!userWs) {
-            logger.warn("User not connected")
-            return
-        }
-        if (userWs.readyState !== userWs.OPEN) {
-            // `send` sur un socket fermé ne lève aucune erreur : on ne logge pas "sent" à tort.
-            logger.warn("User socket is not open (readyState " + userWs.readyState + ")")
-            websockets.delete(userId)
-            return
-        }
-        userWs.send(JSON.stringify({
-            "ready": true
-        }))
-        logger.info("sent")
-    } catch (e) {
-        logger.error(e)
+    const sockets = websockets.get(userId)
+    if (!sockets?.size) {
+        logger.warn("User not connected")
+        return
     }
+    const message = JSON.stringify({ ready: true })
+    for (const ws of sockets) {
+        try {
+            if (ws.readyState !== ws.OPEN) {
+                // `send` sur un socket fermé ne lève aucune erreur : on ne logge pas "sent" à tort.
+                logger.warn("User socket is not open (readyState " + ws.readyState + ")")
+                sockets.delete(ws)
+                continue
+            }
+            ws.send(message)
+            logger.info("sent")
+        } catch (e) {
+            logger.error(e)
+        }
+    }
+    if (sockets.size === 0) websockets.delete(userId)
 }
 
 async function validateConfig(config: { btc_address: string, workername: string, user: string }, data: PayloadData) {

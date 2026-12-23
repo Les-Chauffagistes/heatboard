@@ -8,8 +8,8 @@ const iconSize = 16;
 export default function Footer() {
     return (
         <CmnFooter
-            logoSrc="/brand-icon.png"
-            logoAlt="Les Chauffagistes"
+            logoSrc="/heatboard-icon-round.png"
+            logoAlt="Heatboard"
             brandName="Heatboard"
             brandHref="/"
             tagline="Dashboard public des pools de minage Bitcoin Chauffagistes"
