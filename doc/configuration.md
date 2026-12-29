@@ -41,6 +41,7 @@ Le type de `window.__CONFIG__` est déclaré dans `src/types/global.d.ts`.
 | `BITCOIN_API_URL` | `https://bitcoin.chauffagistes-pool.fr` | Prix/reward BTC |
 | `AUTH_URL` / `AUTH_API_URL` | — | Auth (UI / API) |
 | `BASE_URL` | `https://stats.chauffagistes-pool.fr` | URL publique du site |
+| `AUTH_SERVICE_URL` / `DELETION_TOKEN` | — | Suivi des suppressions de compte, serveur uniquement (désactivé si l'une manque ; en prod le token vient du secret `deletion_token`) |
 | `POOL_TOKEN` | — | Bearer attendu du webhook pool |
 | `NEXT_PUBLIC_MOCK_API` | `1` | Active MSW (`npm run dev:mock`) |
 

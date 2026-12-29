@@ -37,6 +37,21 @@ sequenceDiagram
 
 ---
 
+## Suppression de compte
+
+auth-service publie les suppressions 20 minutes après la demande. Le serveur les lit
+(`src/instrumentation.ts` → `src/server/deletion/`), toutes les 5 minutes :
+
+- le `user` et ses `workernames` sont supprimés ;
+- ses paiements `waiting`/`pending` passent à `cancelled` ; tous perdent `user`, `btc_address`,
+  `workername` et les notes d'audit ; montants, part et `txid` sont conservés ;
+- la suppression est **bloquée** si un paiement `waiting`/`pending` porte un `txid` : l'admin
+  doit le passer à `sent` ou `cancelled`.
+
+Un paiement sans `user` ne peut plus passer à `pending` ni `sent`.
+
+---
+
 ## 2. Association d'un workername (onboarding `/start/[id]`)
 
 C'est le flux métier central. Objectif : lier un mineur (`workername`) à un compte,
