@@ -4,6 +4,7 @@ import { amountForPart } from "./amounts";
 import { isConfirmationFresh } from "./addressPolicy";
 import { isValidBtcAddress } from "./btcAddress";
 import { ConflictError, NotFoundError, UpstreamError, ValidationError } from "./errors";
+import { lockPayments } from "./lock";
 
 /** Élément de répartition du travail renvoyé par history-server à une date donnée. */
 export interface DistributionElement {
@@ -87,6 +88,8 @@ export class BlockPayoutService {
 
         try {
             const block = await this.db.$transaction(async (tx) => {
+                // Avant de lire les liens workername → compte : une suppression ne peut pas s'intercaler.
+                await lockPayments(tx);
                 const created = await tx.block.create({
                     data: {
                         height: input.height,
@@ -126,10 +129,15 @@ export class BlockPayoutService {
      */
     async changeStatus(paymentId: string, toStatus: PaymentStatus, { actor, note, txid }: StatusChangeInput) {
         return this.db.$transaction(async (tx) => {
+            await lockPayments(tx);
             const payment = await tx.payment.findUnique({ where: { id: paymentId } });
             if (!payment) throw new NotFoundError(`Paiement ${paymentId} introuvable`);
             if (payment.status === toStatus) {
                 throw new ValidationError(`Le paiement est déjà au statut ${toStatus}`);
+            }
+            // Sans membre (workername non lié ou compte supprimé), rien n'est jamais payable.
+            if (!payment.user && (toStatus === "pending" || toStatus === "sent")) {
+                throw new ValidationError("Un paiement sans membre rattaché ne peut pas être payé");
             }
             if (toStatus === "sent" && !payment.btc_address) {
                 throw new ValidationError("Impossible de marquer comme envoyé un paiement sans adresse figée");

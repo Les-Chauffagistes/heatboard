@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "@chauffagistes/cmn/ui/footer.css";
+import "@chauffagistes/cmn/ui/navbar.css";
 
 export const metadata: Metadata = {
   title: {
